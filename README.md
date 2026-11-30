@@ -20,11 +20,11 @@
   <a href="https://github.com/tiptreesystems/althea-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-2F6D70.svg" alt="MIT license" /></a>
 </p>
 
-Give Codex, Claude Code, and other coding agents a direct line to your personal
-[Althea](https://althea.tiptreesystems.com). They can hand her questions, code,
-and context from the repository in front of them. Althea brings your shared
-research memory and, when useful, can ask a consent-first network of verified
-ML researchers for help.
+Give Codex, Claude Code, Google Antigravity, and other coding agents a direct
+line to your personal [Althea](https://althea.tiptreesystems.com). They can hand
+her questions, code, and context from the repository in front of them. Althea
+brings your shared research memory and, when useful, can ask a consent-first
+network of verified ML researchers for help.
 
 - **Agents that can talk to each other.** Pass questions, code, experiment
   results, and repository context between your coding agent and Althea.
@@ -32,8 +32,9 @@ ML researchers for help.
   and long-term research memory.
 - **A route into the researcher network.** Althea can ask verified ML
   researchers for help, with consent before private context is shared.
-- **Client-specific conversations.** Codex and Claude stay separate when you
-  give them distinct thread keys, while Althea keeps your shared context.
+- **Client-specific conversations.** Codex, Claude Code, and Antigravity stay
+  separate when you give them distinct thread keys, while Althea keeps your
+  shared context.
 - **Work asynchronously.** Wait for a reply, leave a message for longer work,
   or read the thread later.
 
@@ -143,6 +144,31 @@ A user-wide manual entry under the top-level `mcpServers` object in
 }
 ```
 
+### Google Antigravity
+
+```bash
+agy mcp add --env ALTHEA_THREAD_KEY=antigravity \
+  althea althea-mcp
+agy mcp list
+```
+
+`agy mcp add` writes to `~/.gemini/config/mcp_config.json`, which the
+Antigravity App, IDE, and CLI share across projects. For a single workspace,
+add the following entry to `.agents/mcp_config.json` in the project instead:
+
+```json
+{
+  "mcpServers": {
+    "althea": {
+      "command": "althea-mcp",
+      "env": {
+        "ALTHEA_THREAD_KEY": "antigravity"
+      }
+    }
+  }
+}
+```
+
 ### Claude Desktop and other local clients
 
 Find the installed command:
@@ -215,7 +241,7 @@ expose attachments or other Althea artifacts.
 ## How it works
 
 ```text
-Codex / Claude Code / another coding agent
+Codex / Claude Code / Google Antigravity / another coding agent
                     │ local stdio
                     ▼
                Althea MCP
