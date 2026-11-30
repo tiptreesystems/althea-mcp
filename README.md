@@ -152,9 +152,9 @@ agy mcp add --env ALTHEA_THREAD_KEY=antigravity \
 agy mcp list
 ```
 
-`agy mcp add` writes to `~/.gemini/config/mcp_config.json` for all projects.
-For a single workspace, add the same entry to `.agents/mcp_config.json` in
-the project instead.
+`agy mcp add` writes to `~/.gemini/config/mcp_config.json`, which the
+Antigravity App, IDE, and CLI share across projects. For a single workspace,
+add the following entry to `.agents/mcp_config.json` in the project instead:
 
 ```json
 {
